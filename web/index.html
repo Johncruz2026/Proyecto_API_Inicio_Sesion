@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Open Almacen Login</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: sans-serif; background: #f4f4f4; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+    .card { background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 2rem; width: 100%; max-width: 380px; }
+    .logo { display: flex; align-items: center; gap: 10px; margin-bottom: 1.5rem; }
+    .logo-icon { width: 36px; height: 36px; background: #1D9E75; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; font-size: 16px; }
+    h2 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+    p.sub { font-size: 13px; color: #888; margin-bottom: 1.5rem; }
+    label { font-size: 13px; color: #555; display: block; margin-bottom: 6px; }
+    .field { margin-bottom: 1rem; }
+    input { width: 100%; padding: 0 12px; height: 38px; font-size: 14px; border: 1px solid #ccc; border-radius: 8px; outline: none; }
+    input:focus { border-color: #1D9E75; box-shadow: 0 0 0 2px #1D9E7530; }
+    .btn { width: 100%; height: 40px; margin-top: 0.5rem; background: #1D9E75; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; }
+    .btn:hover { background: #0F6E56; }
+
+    /* Overlay */
+    .overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.4);
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+    }
+    .overlay.show { display: flex; }
+
+    /* Modal */
+    .modal {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.5rem;
+      width: 300px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+      animation: popIn 0.2s ease;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.85); opacity: 0; }
+      to   { transform: scale(1);    opacity: 1; }
+    }
+    .modal-icon {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px;
+      margin: 0 auto 1rem;
+    }
+    .modal-icon.ok    { background: #e1f5ee; color: #1D9E75; }
+    .modal-icon.error { background: #fdecea; color: #e53935; }
+    .modal h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+    .modal p  { font-size: 13px; color: #666; margin-bottom: 1.2rem; }
+    .modal-btn {
+      padding: 8px 24px;
+      border: none; border-radius: 8px;
+      font-size: 14px; font-weight: 500;
+      cursor: pointer;
+    }
+    .modal-btn.ok    { background: #1D9E75; color: #fff; }
+    .modal-btn.error { background: #e53935; color: #fff; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="logo">
+      <div class="logo-icon">OA</div>
+      <span style="font-size:16px; font-weight:500;">Open Almacén</span>
+    </div>
+    <h2>Iniciar sesión</h2>
+    <p class="sub">Ingresa tus credenciales para continuar</p>
+    <form action="login" method="POST">
+      <div class="field">
+        <label>Correo electrónico</label>
+        <input type="email" name="correo" placeholder="ejemplo@correo.com" required>
+      </div>
+      <div class="field">
+        <label>Contraseña</label>
+        <input type="password" name="contrasena" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn">Ingresar</button>
+    </form>
+  </div>
+
+  <!-- Modal éxito -->
+  <div class="overlay" id="modal-ok">
+    <div class="modal">
+      <div class="modal-icon ok">✓</div>
+      <h3>¡Inicio de sesión exitoso!</h3>
+      <p>Bienvenido a Open Almacén.</p>
+      <button class="modal-btn ok" onclick="cerrarModal('modal-ok')">Continuar</button>
+    </div>
+  </div>
+
+  <!-- Modal error -->
+  <div class="overlay" id="modal-error">
+    <div class="modal">
+      <div class="modal-icon error">✕</div>
+      <h3>Credenciales incorrectas</h3>
+      <p>El correo o la contraseña no son válidos. Intenta de nuevo.</p>
+      <button class="modal-btn error" onclick="cerrarModal('modal-error')">Intentar de nuevo</button>
+    </div>
+  </div>
+
+  <script>
+    function cerrarModal(id) {
+      document.getElementById(id).classList.remove('show');
+      history.replaceState(null, '', window.location.pathname);
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const estado = params.get('estado');
+    if (estado === 'ok') {
+      document.getElementById('modal-ok').classList.add('show');
+    } else if (estado === 'error') {
+      document.getElementById('modal-error').classList.add('show');
+    }
+  </script>
+
+</body>
+</html>
